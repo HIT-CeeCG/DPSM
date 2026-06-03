@@ -1,0 +1,50 @@
+# 使用 Ubuntu 20.04 作为基础镜像
+FROM bingyangwu2000/tf_torch:latest
+
+# 设置非交互式环境（避免 apt 安装时提示时区选择）
+ENV DEBIAN_FRONTEND=noninteractive
+
+# 更新系统并安装依赖
+# RUN apt-get update && apt-get install -y \
+#     wget \
+#     build-essential \
+#     zlib1g-dev \
+#     libncurses5-dev \
+#     libgdbm-dev \
+#     libnss3-dev \
+#     libssl-dev \
+#     libreadline-dev \
+#     libffi-dev \
+#     libsqlite3-dev \
+#     libbz2-dev \
+#     curl \
+#     && rm -rf /var/lib/apt/lists/*
+
+# # 下载并编译 Python 3.12.7
+# RUN wget https://www.python.org/ftp/python/3.12.7/Python-3.12.7.tar.xz \
+#     && tar -xf Python-3.12.7.tar.xz \
+#     && cd Python-3.12.7 \
+#     && ./configure --enable-optimizations \
+#     && make -j $(nproc) \
+#     && make altinstall \
+#     && cd .. \
+#     && rm -rf Python-3.12.7 Python-3.12.7.tar.xz
+
+# # 创建软链接（使 python3.12 和 pip3.12 可直接调用）
+# RUN ln -s /usr/local/bin/python3.12 /usr/local/bin/python3 \
+#     && ln -s /usr/local/bin/pip3.12 /usr/local/bin/pip
+
+# # 安装 PyTorch、transformers 和 datasets
+# RUN pip install \
+#     torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu \
+#     transformers \
+#     datasets
+RUN pip install matplotlib -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+RUN pip install --upgrade torch torchvision -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# # 设置工作目录
+# WORKDIR /workspace
+
+# # 验证安装
+# CMD ["bash", "-c", "python3 --version && pip list | grep -E 'torch|transformers|datasets'"]

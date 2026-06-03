@@ -1,0 +1,10 @@
+# 使用 Ubuntu 20.04 作为基础镜像
+FROM bingyangwu2000/tf_torch:v0.1
+
+# 设置非交互式环境（避免 apt 安装时提示时区选择）
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN python /cluster/workloads/ResNet101/train.py
+
+# # 验证安装
+# CMD ["bash", "-c", "python3 --version && pip list | grep -E 'torch|transformers|datasets'"]
